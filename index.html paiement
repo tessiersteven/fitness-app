@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness App</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f2f2f2; }
+    header { background:#ff4d4d; color:white; text-align:center; padding:20px; }
+    main { padding:20px; }
+    .program { background:white; padding:15px; margin:10px 0; border-radius:8px; }
+    .program h2 { margin-top:0; }
+    button { background:#ff4d4d; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; }
+    button:hover { background:#e60000; }
+  </style>
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+<header>
+  <h1>Mes Programmes Fitness</h1>
+</header>
+
+<main>
+  <div class="program">
+    <h2>Programme Débutant</h2>
+    <p>4 semaines pour se remettre en forme à la maison</p>
+    <button onclick="acheter('prod_debutant')">S'abonner</button>
+  </div>
+  <div class="program">
+    <h2>Programme Avancé</h2>
+    <p>8 semaines pour gagner en masse musculaire</p>
+    <button onclick="acheter('prod_avance')">S'abonner</button>
+  </div>
+</main>
+
+<script>
+  const stripe = Stripe("VOTRE_PUBLIC_KEY_STRIPE"); // Remplace par ta clé publique Stripe
+
+  function acheter(produit){
+    fetch('https://votre-backend-stripe.vercel.app/create-checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ produit: produit })
+    })
+    .then(res => res.json())
+    .then(data => {
+      stripe.redirectToCheckout({ sessionId: data.id })
+    })
+    .catch(err => alert(err.message))
+  }
+</script>
+
+</body>
+</html>
+Ajout de la page principale avec programmes et boutons d'achat
